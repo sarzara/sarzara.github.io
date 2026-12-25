@@ -163,3 +163,24 @@ h3 { font-size: 1.15rem; margin: 0 0 .5rem; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ===== Print / Save as PDF ===== */
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body { font-size: 10.5pt; color: #000; background: #fff; }
+  .site-header, .skip-link, .nav-toggle, .filters, .hero-actions, .to-top { display: none !important; }
+  .reveal, .reveal.is-visible { opacity: 1 !important; transform: none !important; }
+  .project[hidden] { display: block !important; }
+  .hero { padding: 0 0 1rem; background: none; }
+  .section { padding: 1rem 0; }
+  .section.alt { background: none; }
+  .card { box-shadow: none; break-inside: avoid; page-break-inside: avoid; }
+  .card:hover { transform: none; }
+  .cards.two, .cards.three, .cards.projects { grid-template-columns: 1fr 1fr; }
+  .timeline-item { break-inside: avoid; }
+  h2 { break-after: avoid; }
+  a { color: #000; text-decoration: underline; }
+  .links a::after { content: " (" attr(href) ")"; font-size: 8.5pt; word-break: break-all; }
+  .btn { border: 0; padding: 0; }
+  .contact-list .btn::after { content: " (" attr(href) ")"; font-size: 8.5pt; }
+}
